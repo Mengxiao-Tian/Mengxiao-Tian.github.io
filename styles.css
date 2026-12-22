@@ -22,6 +22,12 @@ html {
   scroll-padding-bottom: var(--footer-height);
 }
 
+@media (min-width: 761px) {
+  html {
+    zoom: 0.8;
+  }
+}
+
 body {
   margin: 0;
   padding-bottom: var(--footer-height);
