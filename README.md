@@ -22,10 +22,13 @@ to a year. The total survives server restarts and is stored in
 - `index.html`: edit the profile, academic experience, publications, email, and external links.
 - `styles.css`: adjust colors, typography, spacing, and responsive layout.
 - `script.js`: updates the footer year and fetches the visitor count.
+- `paper-previews/`: stores all publication images. Each filename uses the
+  exact publication title plus the image extension. In `index.html`, encode
+  spaces as `%20` and colons as `%3A` in the image path.
 
 For an experience entry with known dates, put the range first in
 `<strong class="experience-period">Aug. 2013 - Jul. 2017</strong>.`,
 then list the position, department, institution, and country separated by commas.
 Replace the example dates with confirmed dates before publishing.
 
-Verify the academic details and replace the example email and generic GitHub link before publishing.
+Verify the academic details and replace the example email before publishing.
