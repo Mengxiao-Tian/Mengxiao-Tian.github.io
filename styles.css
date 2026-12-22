@@ -252,19 +252,16 @@ h1 {
 
 .publication-group {
   display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
-  gap: 14px 12px;
-  margin-top: 30px;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  margin-top: 28px;
 }
 
-.publication-group + .publication-group {
-  margin-top: 34px;
-}
-
-.publication-group h3 {
-  padding-top: 16px;
+.publication-category {
+  padding-top: 24px;
   color: var(--accent);
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 650;
 }
 
@@ -275,13 +272,16 @@ h1 {
 }
 
 .publication-list li {
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.publication-list li:has(> .paper-preview) {
   --preview-width: clamp(104px, 19vw, 224px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--preview-width);
   align-items: start;
   column-gap: clamp(10px, 2vw, 24px);
-  padding-block: 24px;
-  border-top: 1px solid var(--line);
 }
 
 .paper-details {
@@ -291,11 +291,13 @@ h1 {
 .paper-preview {
   display: block;
   width: 100%;
-  height: calc(var(--preview-width) * 9 / 16);
-  overflow: hidden;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  object-position: center;
   border: 1px solid var(--line);
   border-radius: 8px;
+  background: white;
 }
 
 .publication-list p {
@@ -360,9 +362,10 @@ h1 {
 @media (max-width: 960px) {
   .publication-group {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
   }
 
-  .publication-group h3 {
+  .publication-category {
     padding-top: 0;
   }
 }
