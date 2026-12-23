@@ -17,6 +17,13 @@ new server. A first-party cookie keeps refreshes from adding new visitors for up
 to a year. The total survives server restarts and is stored in
 `../.academic-homepage-visitors.sqlite3` (override with `--database`).
 
+On `mengxiao-tian.github.io`, the footer uses [Hits](https://hits.sh/docs/)
+instead, so GitHub Pages can display a count without running the Python server.
+The hosted total counts page views, including possible repeat views, and is
+separate from the local SQLite counter. The displayed number updates on page load.
+To publish this update, replace `index.html`, `styles.css`, and `script.js`
+together, or publish `../academic-homepage-offline.html` as `index.html`.
+
 ## Editing
 
 - `index.html`: edit the profile, academic experience, publications, email, and external links.
