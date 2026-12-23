@@ -23,8 +23,25 @@ function sizePaperPreviews() {
 
 sizePaperPreviews();
 
+const publicHomepageHost = "mengxiao-tian.github.io";
+const publicVisitorBadge =
+  `https://hits.sh/${publicHomepageHost}.svg?view=total&label=Visitors&labelColor=40564b&color=296049`;
+
 async function showVisitorCount() {
   if (!["http:", "https:"].includes(window.location.protocol)) return;
+
+  const counter = document.querySelector("#visitor-count");
+  if (!counter) return;
+
+  if (window.location.hostname === publicHomepageHost) {
+    const badge = new Image();
+    badge.alt = "Visitors (total page views)";
+    badge.title = "Total page views; repeat visits may count";
+    badge.referrerPolicy = "no-referrer";
+    badge.addEventListener("load", () => counter.replaceChildren(badge), { once: true });
+    badge.src = publicVisitorBadge;
+    return;
+  }
 
   try {
     const reply = await fetch("/api/visitors", { method: "POST", cache: "no-store" });
@@ -32,7 +49,7 @@ async function showVisitorCount() {
 
     const { count } = await reply.json();
     if (Number.isSafeInteger(count) && count > 0) {
-      document.querySelector("#visitor-count").textContent = count.toLocaleString("en");
+      counter.textContent = `Visitors: ${count.toLocaleString("en")}`;
     }
   } catch {
     // Keep the placeholder if the visitor count is unavailable.
