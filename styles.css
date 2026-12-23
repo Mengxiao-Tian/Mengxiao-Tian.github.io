@@ -382,6 +382,12 @@ h1 {
   white-space: nowrap;
 }
 
+.footer-visitors img {
+  height: 1.25rem;
+  width: auto;
+  vertical-align: middle;
+}
+
 .footer-inner a {
   justify-self: center;
   white-space: nowrap;
